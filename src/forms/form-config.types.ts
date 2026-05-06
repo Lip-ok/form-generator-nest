@@ -14,11 +14,18 @@ export interface FormField {
   name: string;
   label: string;
   type: string;
-  component: 'Input' | 'Select' | 'Checkbox' | 'Textarea';
+  component:
+    | 'Input'
+    | 'Select'
+    | 'Checkbox'
+    | 'Textarea'
+    | 'RadioGroup'
+    | 'Range';
   placeholder?: string;
   required?: boolean;
   min?: number;
   max?: number;
+  step?: number;
   rows?: number;
   options?: FormOption[];
   validation?: FieldValidation;

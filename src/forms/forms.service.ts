@@ -172,6 +172,47 @@ export class FormsService {
         },
       ],
     },
+    {
+      formId: 'profile-preferences',
+      title: 'Настройки профиля',
+      submitText: 'Сохранить настройки',
+      fields: [
+        {
+          name: 'experienceLevel',
+          label: 'Уровень опыта',
+          type: 'range',
+          component: 'Range',
+          min: 1,
+          max: 10,
+          step: 1,
+          required: true,
+        },
+        {
+          name: 'preferredTheme',
+          label: 'Предпочитаемая тема',
+          type: 'radio',
+          component: 'RadioGroup',
+          required: true,
+          options: [
+            { label: 'Светлая', value: 'light' },
+            { label: 'Темная', value: 'dark' },
+            { label: 'Системная', value: 'system' },
+          ],
+        },
+        {
+          name: 'emailNotifications',
+          label: 'Получать email-уведомления',
+          type: 'checkbox',
+          component: 'Checkbox',
+        },
+        {
+          name: 'productUpdates',
+          label: 'Получать новости о продукте',
+          type: 'checkbox',
+          component: 'Checkbox',
+        },
+      ],
+    },
   ];
 
   getAllForms(): FormConfig[] {
@@ -192,5 +233,9 @@ export class FormsService {
 
   getOrderRequestForm(): FormConfig | undefined {
     return this.getFormById('order-request');
+  }
+
+  getProfilePreferencesForm(): FormConfig | undefined {
+    return this.getFormById('profile-preferences');
   }
 }

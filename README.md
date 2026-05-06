@@ -8,10 +8,11 @@
 - Отдает форму по `formId`
 - Поддерживает отдельные endpoint'ы для популярных форм
 
-Сейчас в проекте есть 3 готовые формы:
+Сейчас в проекте есть 4 готовые формы:
 - `user-registration`
 - `feedback-form`
 - `order-request`
+- `profile-preferences`
 
 ## Установка и запуск
 
@@ -64,6 +65,16 @@ curl http://localhost:3000/forms/feedback
 curl http://localhost:3000/forms/order-request
 ```
 
+### Получить форму настроек профиля
+
+`GET /forms/profile-preferences`
+
+Пример:
+
+```bash
+curl http://localhost:3000/forms/profile-preferences
+```
+
 ### Получить форму по id
 
 `GET /forms/:formId`
@@ -74,6 +85,7 @@ curl http://localhost:3000/forms/order-request
 curl http://localhost:3000/forms/user-registration
 curl http://localhost:3000/forms/feedback-form
 curl http://localhost:3000/forms/order-request
+curl http://localhost:3000/forms/profile-preferences
 ```
 
 Если форма не найдена, API вернет `404`:
@@ -99,12 +111,13 @@ curl http://localhost:3000/forms/order-request
     {
       "name": "string",
       "label": "string",
-      "type": "text|email|password|number|select|checkbox|textarea|date",
-      "component": "Input|Select|Checkbox|Textarea",
+      "type": "text|email|password|number|select|checkbox|textarea|date|range|radio",
+      "component": "Input|Select|Checkbox|Textarea|Range|RadioGroup",
       "required": true,
       "placeholder": "string",
       "min": 0,
       "max": 100,
+      "step": 1,
       "rows": 4,
       "options": [
         { "label": "string", "value": "string" }

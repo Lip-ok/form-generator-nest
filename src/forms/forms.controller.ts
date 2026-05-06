@@ -35,6 +35,14 @@ export class FormsController {
     );
   }
 
+  @Get('profile-preferences')
+  getProfilePreferencesForm(): formConfigTypes.FormConfig {
+    return this.getRequiredForm(
+      this.formsService.getProfilePreferencesForm(),
+      'profile-preferences',
+    );
+  }
+
   @Get(':formId')
   getFormById(@Param('formId') formId: string): formConfigTypes.FormConfig {
     return this.getRequiredForm(this.formsService.getFormById(formId), formId);
